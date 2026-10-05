@@ -1,7 +1,21 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Base application theme for dark mode. -->
     <style name="Base.Theme.RandomPet" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <!-- Custom dark theme colors -->
+        <item name="colorPrimary">#FFB074</item>
+        <item name="colorOnPrimary">#3A1F0B</item>
+        <item name="colorSecondary">#FFD6A5</item>
+        <item name="android:colorBackground">#1E1612</item>
+        <item name="android:windowBackground">#1E1612</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Dark mode version of the breed text style -->
+    <style name="PetBreedText">
+        <item name="android:fontFamily">@font/fredoka_light</item>
+        <item name="android:textColor">#FFD6A5</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold|italic</item>
+        <item name="android:padding">12dp</item>
     </style>
 </resources>

@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
@@ -13,10 +14,12 @@ class PetAdapter(private val petList: List<String>) :
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val petImage: ImageView
+        val petBreed: TextView
 
         init {
-            // Find our RecyclerView item's ImageView for future use
+            // Find our RecyclerView item's views for future use
             petImage = view.findViewById(R.id.pet_image)
+            petBreed = view.findViewById(R.id.pet_breed)
         }
     }
 
@@ -29,13 +32,18 @@ class PetAdapter(private val petList: List<String>) :
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val imageUrl = petList[position]
+
         // Load the image URL at this position into the item's ImageView
         Glide.with(holder.itemView)
-            .load(petList[position])
+            .load(imageUrl)
             .centerCrop()
             .into(holder.petImage)
 
-        // Stretch: show a Toast with the position when an image is tapped
+        // Show the breed name pulled from the image URL
+        holder.petBreed.text = getBreedName(imageUrl)
+
+        // Show a Toast with the position when an image is tapped
         holder.petImage.setOnClickListener {
             Toast.makeText(
                 holder.itemView.context,
@@ -46,4 +54,16 @@ class PetAdapter(private val petList: List<String>) :
     }
 
     override fun getItemCount() = petList.size
+
+    // Turns ".../breeds/terrier-wheaten/xyz.jpg" into "Wheaten Terrier"
+    private fun getBreedName(url: String): String {
+        val parts = url.split("/")
+        val breedIndex = parts.indexOf("breeds") + 1
+        if (breedIndex <= 0 || breedIndex >= parts.size) return "Unknown Breed"
+
+        return parts[breedIndex]
+            .split("-")
+            .reversed()
+            .joinToString(" ") { word -> word.replaceFirstChar { it.uppercase() } }
+    }
 }
