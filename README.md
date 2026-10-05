@@ -4,7 +4,7 @@ Submitted by: **Kenny Benton Jr.**
 
 **Random Pets Beautified** is an app that fetches 20 random dog images from the Dog CEO API and displays each one with its breed name in a styled RecyclerView, using a custom downloadable font, a custom theme, and full dark mode support.
 
-Time spent: **2** hours spent in total
+Time spent: **2.5** hours spent in total
 
 ## Required Features
 
